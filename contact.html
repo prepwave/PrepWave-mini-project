@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <!-- Mobile & Responsive -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- SEO basics -->
+    <title>Contact Us | PrepWave</title>
+    <meta name="description" content="Contact PrepWave for educational support, courses, and queries. We are here to help students succeed.">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.8/css/line.css">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/contact.css">
+</head>
+
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+  <nav>
+    <div class="container nav__container">
+
+        <!-- Logo -->
+        <a href="index.html" class="nav__logo">
+            <img src="./images/PrepWave Logo.png" alt="PrepWave Logo">
+            <h4>PrepWave</h4>
+        </a>
+
+        <!-- Menu -->
+        <ul class="nav__menu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="courses.html">Courses</a></li>
+            <li><a href="contact.html" class="active">Contact</a></li>
+        </ul>
+
+        <!-- Mobile buttons -->
+        <button id="open-menu-btn" aria-label="Open menu">
+            <i class="uil uil-bars"></i>
+        </button>
+
+        <button id="close-menu-btn" aria-label="Close menu">
+            <i class="uil uil-multiply"></i>
+        </button>
+
+    </div>
+</nav>
+
+
+  <!-- ================= CONTACT SECTION ================= -->
+
+<section class="contact">
+    <div class="container contact__container">
+
+        <!-- Aside -->
+        <aside class="contact__aside">
+            <div class="aside__image">
+                <img src="./images/contact.png" alt="PrepWave Contact">
+            </div>
+
+            <h2>Contact PrepWave</h2>
+            <p>
+                Have a question about courses, notes, or updates?  
+                Feel free to reach out. We usually respond within 24 hours.
+            </p>
+
+            <ul class="contact__details">
+                <li>
+                    <i class="uil uil-phone"></i>
+                    <h5>+91 XXXXX XXXXX</h5>
+                </li>
+                <li>
+                    <i class="uil uil-envelope"></i>
+                    <h5>support@prepwave.in</h5>
+                </li>
+                <li>
+                    <i class="uil uil-location-point"></i>
+                    <h5>India</h5>
+                </li>
+            </ul>
+
+            <ul class="contact__socials">
+                <li><a href="#"><i class="uil uil-facebook-f"></i></a></li>
+                <li><a href="#"><i class="uil uil-instagram"></i></a></li>
+                <li><a href="#"><i class="uil uil-youtube"></i></a></li>
+                <li><a href="#"><i class="uil uil-linkedin-alt"></i></a></li>
+            </ul>
+        </aside>
+
+        <!-- Form -->
+        <form id="contactForm" class="contact__form">
+            <div class="form__name">
+                <input type="text" name="from_name" placeholder="First Name" required>
+                <input type="text" name="last_name" placeholder="Last Name" required>
+            </div>
+
+            <input type="email" name="user_email" placeholder="Your Email Address" required>
+
+            <textarea name="message" rows="7" placeholder="Write your message here..." required></textarea>
+
+            <button type="submit" class="btn btn-primary">
+                Send Message
+            </button>
+        </form>
+
+    </div>
+</section>
+
+
+  
+  <footer class="footer">
+    <div class="container footer__container">
+
+        <!-- Brand -->
+        <div class="footer__1">
+            <a href="index.html" class="footer__logo">
+                <h4>PrepWave</h4>
+            </a>
+            <p>
+                PrepWave is an educational platform providing board-wise classes,
+                subject-wise video lectures and downloadable PDFs for students.
+            </p>
+        </div>
+
+        <!-- Links -->
+        <div class="footer__2">
+            <h4>Quick Links</h4>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="boards.html">Boards</a></li>
+                <li><a href="courses.html">Courses</a></li>
+                <li><a href="pdfs.html">PDFs</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+
+        <!-- Policies -->
+        <div class="footer__3">
+            <h4>Policies</h4>
+            <ul class="privacy">
+                <li><a href="#">Privacy Policy</a></li>
+                <li><a href="#">Terms & Conditions</a></li>
+                <li><a href="#">Refund Policy</a></li>
+            </ul>
+        </div>
+
+        <!-- Contact -->
+        <div class="footer__4">
+            <h4>Contact Us</h4>
+            <div>
+                <p>📞 +91 00000 00000</p>
+                <p>✉️ support@PrepWave.com</p>
+            </div>
+
+            <ul class="footer_socials">
+                <li><a href="#"><i class="uil uil-youtube"></i></a></li>
+                <li><a href="#"><i class="uil uil-instagram"></i></a></li>
+                <li><a href="#"><i class="uil uil-facebook-f"></i></a></li>
+                <li><a href="#"><i class="uil uil-telegram"></i></a></li>
+            </ul>
+        </div>
+
+    </div>
+
+    <div class="footer__copyright">
+        <small>© 2026 PrepWave. All Rights Reserved.</small>
+    </div>
+</footer>
+
+<!--  ================================= End of Footer =================================== -->
+
+
+<!-- ================= SCRIPTS ================= -->
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+<script src="./main.js"></script>
+
+<script>
+    // Auto update year
+    document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+
+
+</body>
+
+</html>

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <!-- Responsive -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- SEO -->
+    <title>Courses | PrepWave – Learn Smarter</title>
+    <meta name="description"
+        content="PrepWave provides quality courses, notes, PDFs and video lectures for board and competitive exam preparation.">
+    <meta name="keywords" content="PrepWave, online courses, exam preparation, notes, PDFs, video lectures">
+    <meta name="author" content="PrepWave">
+
+    <!-- Favicon (optional but professional) -->
+    <link rel="icon" href="./images/favicon.png" type="image/png">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.8/css/line.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+    <nav>
+        <div class="container nav__container">
+
+            <!-- LOGO -->
+            <a href="index.html" class="nav__logo">
+                <img src="./images/PrepWave Logo.png" alt="PrepWave Logo">
+                <span>PrepWave</span>
+            </a>
+
+            <ul class="nav__menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="courses.html" class="active">Courses</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+
+            <button id="open-menu-btn" aria-label="Open Menu">
+                <i class="uil uil-bars"></i>
+            </button>
+
+            <button id="close-menu-btn" aria-label="Close Menu">
+                <i class="uil uil-multiply"></i>
+            </button>
+
+        </div>
+    </nav>
+
+
+
+
+
+<section class="courses">
+    <h2>Our Popular Courses</h2>
+
+    <div id="courses" class="container courses__container">
+
+        
+      
+    </div>
+</section>
+
+
+
+
+  <footer class="footer">
+    <div class="container footer__container">
+
+        <!-- Brand -->
+        <div class="footer__1">
+            <a href="index.html" class="footer__logo">
+                <h4>PrepWave</h4>
+            </a>
+            <p>
+                PrepWave is an educational platform providing board-wise classes,
+                subject-wise video lectures and downloadable PDFs for students.
+            </p>
+        </div>
+
+        <!-- Links -->
+        <div class="footer__2">
+            <h4>Quick Links</h4>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="boards.html">Boards</a></li>
+                <li><a href="courses.html">Courses</a></li>
+                <li><a href="pdfs.html">PDFs</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+
+        <!-- Policies -->
+        <div class="footer__3">
+            <h4>Policies</h4>
+            <ul class="privacy">
+                <li><a href="#">Privacy Policy</a></li>
+                <li><a href="#">Terms & Conditions</a></li>
+                <li><a href="#">Refund Policy</a></li>
+            </ul>
+        </div>
+
+        <!-- Contact -->
+        <div class="footer__4">
+            <h4>Contact Us</h4>
+            <div>
+                <p>📞 +91 00000 00000</p>
+                <p>✉️ support@PrepWave.com</p>
+            </div>
+
+            <ul class="footer_socials">
+                <li><a href="#"><i class="uil uil-youtube"></i></a></li>
+                <li><a href="#"><i class="uil uil-instagram"></i></a></li>
+                <li><a href="#"><i class="uil uil-facebook-f"></i></a></li>
+                <li><a href="#"><i class="uil uil-telegram"></i></a></li>
+            </ul>
+        </div>
+
+    </div>
+
+    <div class="footer__copyright">
+        <small>© 2026 PrepWave. All Rights Reserved.</small>
+    </div>
+</footer>
+
+<!--  ================================= End of Footer =================================== -->
+
+<!-- ======================End of Footer =============================== -->
+<script src="./main.js"></script>
+
+<script>
+   const coursesData = [
+    {
+        title: "Free Learning Resources",
+        description: "Free PDFs, practice sets aur revision videos.",
+        image: "./images/free.jpg",
+        link: "view-course.html?course=free"
+    },
+    {
+        title: "Class 11 Chemistry",
+        description: "Complete syllabus videos + chapter wise PDFs.",
+        image: "./images/chemistry.jpg",
+        link: "view-course.html?course=chemistry11"
+    },
+    {
+        
+        title: "Class 12 Mathematics",
+        description: "Board exam focused lectures and solutions.",
+        image: "./images/math.jpg",
+        link: "view-course.html?course=math12"
+    }
+];
+
+const coursesContainer = document.getElementById("courses");
+
+coursesData.forEach(course => {
+    const article = document.createElement("article");
+    article.className = "course";
+
+    article.innerHTML = `
+        <div class="course__image">
+            <img src="${course.image}" alt="${course.title}">
+        </div>
+        <div class="course__info">
+            <h4>${course.title}</h4>
+            <p>${course.description}</p>
+            <a href="${course.link}" class="btn btn-primary">Explore</a>
+        </div>
+    `;
+
+    coursesContainer.appendChild(article);
+});
+
+
+</script>
+
+
+</body>
+
+</html>

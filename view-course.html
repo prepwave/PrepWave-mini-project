@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>View Course</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="stylesheet" href="./css/style.css">
+
+<link rel="stylesheet" href="./css/view-course.css">
+
+
+
+
+    <!-- YouTube Player API -->
+    <script src="https://www.youtube.com/iframe_api"></script>
+
+   
+      
+      
+    
+</head>
+<body>
+
+<nav>
+        <div class="container nav__container">
+
+            <!-- LOGO -->
+            <a href="index.html" class="nav__logo">
+                <img src="./images/PrepWave Logo.png" alt="PrepWave Logo">
+                <span>PrepWave</span>
+            </a>
+
+            <ul class="nav__menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="courses.html" class="active">Courses</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+
+            <button id="open-menu-btn" aria-label="Open Menu">
+                <i class="uil uil-bars"></i>
+            </button>
+
+            <button id="close-menu-btn" aria-label="Close Menu">
+                <i class="uil uil-multiply"></i>
+            </button>
+
+        </div>
+    </nav>
+
+<div class="containerss">
+    <h2 id="videoTitle"></h2>
+
+    <div class="video-wrapper">
+        <iframe id="player" frameborder="0" allowfullscreen></iframe>
+    </div>
+
+    <a id="pdfLink" class="pdf-btn" target="_blank">View PDF</a>
+
+    <div class="chapter-list" id="chapters"></div>
+</div>
+
+<script>
+/* ---------------- SAMPLE DATA ---------------- */
+
+const coursesData = {
+    chemistry11: {
+        name: "Class 11 Chemistry",
+        videos: [
+            {
+                title: "Some Basic Concepts of Chemistry",
+                youtubeId: "dQw4w9WgXcQ",
+                pdf: "./pdfs/chemistry11-ch1.pdf"
+            },
+            {
+                title: "Structure of Atom",
+                youtubeId: "9bZkp7q19f0",
+                pdf: "./pdfs/chemistry11-ch2.pdf"
+            }
+        ]
+    },
+    math12: {
+        name: "Class 11 math",
+        videos: [
+            {
+                title: "Some Basic Concepts of math",
+                youtubeId: "dQw4w9WgXcQ",
+                pdf: "./pdfs/chemistry11-ch1.pdf"
+            },
+            {
+                title: "Structure of Atom",
+                youtubeId: "9bZkp7q19f0",
+                pdf: "./pdfs/chemistry11-ch2.pdf"
+            }
+        ]
+    }
+};
+
+/* ---------------- QUERY PARAMS ---------------- */
+
+const params = new URLSearchParams(window.location.search);
+const courseKey = params.get("course");
+const videoIndex = parseInt(params.get("video")) || 0;
+
+/* ---------------- LOAD DATA ---------------- */
+
+const course = coursesData[courseKey];
+const video = course.videos[videoIndex];
+
+document.getElementById("videoTitle").innerText = video.title;
+document.getElementById("player").src =
+    `https://www.youtube.com/embed/${video.youtubeId}`;
+
+document.getElementById("pdfLink").href = video.pdf;
+
+/* ---------------- CHAPTER LIST ---------------- */
+
+const chaptersDiv = document.getElementById("chapters");
+
+course.videos.forEach((vid, index) => {
+    const a = document.createElement("a");
+    a.href = `view-course.html?course=${courseKey}&video=${index}`;
+    a.innerText = vid.title;
+    chaptersDiv.appendChild(a);
+});
+</script>
+<script src="./js/main.js"></script>
+<script>
+    window.addEventListener("scroll", () => {
+    document.querySelector("nav").classList.toggle(
+        "window-scroll",
+        window.scrollY > 0
+    );
+});
+</script>
+
+</body>
+</html>
+
